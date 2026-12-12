@@ -7,10 +7,10 @@ export function getGvizUrl(sheetUrl, sheetName = "Menu Data") {
 }
 
 export const featuredDishes = [
-  { category: "Kabab & Tandoor",   name: "Chicken Tikka",   desc: "Boneless chicken marinated with yogurt, cream and spices, grilled to perfection in our stone tandoor.", price: "$14.99" },
-  { category: "Biryani & Rice",    name: "Goat Tehari",     desc: "Traditional Bangladeshi aromatic rice dish cooked with tender goat and a medley of whole spices.", price: "$17.99" },
-  { category: "Curry",             name: "Beef Kala Bhuna", desc: "Slow-cooked beef with roasted spices until dark, deeply rich, and intensely flavoured.", price: "$17.99" },
-  { category: "Signature Delight", name: "Family Platter",  desc: "Fried Rice, Fried Chicken (8 pcs), Chilli Chicken, Noodles, Soup & Wonton. For 4 persons.", price: "$79.99" },
-  { category: "Hakka Chinese",     name: "Garlic Shrimp",   desc: "Plump shrimp sautéed with garlic, onions, and colourful peppers in a savory wok sauce.", price: "$18.99" },
-  { category: "Kabab & Tandoor",   name: "Beef Angara",     desc: "Tender beef in spicy gravy, finished with a dramatic charcoal smoke infusion.", price: "$16.99" },
+  { category: "Biryani & Rice", name: "Chicken Tikka Biryani", desc: "Aromatic spiced rice cooked with tender, marinated chicken.", price: "$12.99" },
+  { category: "Curry", name: "Beef Angara", desc: "Tender beef cooked in a spicy, fiery gravy with a charcoal finish.", price: "$14.99" },
+  { category: "Biryani & Rice", name: "Beef Tehari", desc: "Aromatic rice cooked with tender beef and fragrant spices.", price: "$11.99" },
+  { category: "Hakka Chinese", name: "Chinese Fried Rice", desc: "Stir-fried rice with vegetables, egg and Chinese seasoning.", price: "$9.99", addOn: "(Add: Chicken +$3 | Shrimp +$4)" },
+  { category: "Hakka Chinese", name: "Chili Chicken Onion", desc: "Boneless chicken cooked and stir-fried with garlic, onion, and green chili.", price: "$14.99", addOn: "(Served with Naan/Rice)" },
+  { category: "Thai", name: "Thai Soup", desc: "Thick, savory soup simmered with aromatic vegetables, garlic and spices.", price: "$6.99 / $12.99" },
 ];

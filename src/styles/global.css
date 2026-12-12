@@ -127,7 +127,7 @@ nav {
 }
 .f-brand-logo { height: 80px; width: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem; }
 .f-brand-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; color: var(--gold); margin-bottom: 0.3rem; }
-.f-brand-slogan { font-size: 0.65rem; letter-spacing: 0.1em; color: var(--text-muted); font-style: italic; }
+.f-brand-slogan { font-size: 0.65rem; letter-spacing: 0.1em; color: var(--text-muted); font-style: normal; }
 .f-col-title { font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; font-weight: 700; }
 .f-col-text { font-size: 0.75rem; color: var(--cream-dim); line-height: 1.9; font-weight: 300; }
 .f-col-text a { color: var(--cream-dim); text-decoration: none; transition: color 0.2s; }

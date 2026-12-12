@@ -3,20 +3,16 @@ import Layout from '../layouts/Layout.astro';
 import { SHEET_URL, getGvizUrl } from '../data/menu.js';
 
 const tabGroups = [
-  { id: "appetizers",     label: "Appetizers" },
-  { id: "burgers",        label: "Burger, Fries & Sides" },
-  { id: "hakka",          label: "Chinese & Thai" },
-  { id: "kabab",          label: "Kabab & Tandoor" },
-  { id: "bread",          label: "Naan & Bread" },
-  { id: "biryani",        label: "Rice Specialties" },
-  { id: "curry",          label: "Curry & Vegetables" },
-  { id: "salad",          label: "Salad" },
-  { id: "dessert",        label: "Dessert" },
-  { id: "drinks",         label: "Drinks" },
-  { id: "breakfast",      label: "Weekend Breakfast" },
-  { id: "signature",      label: "Signature Platters" },
-  { id: "catering",   label: "Takeout Tray" },
-  { id: "catering", label: "Everyday Takeout Meals" },
+  { id: "Appetizers", label: "Appetizers" },
+  { id: "Kabab",    label: "Grill & Kabab" },
+  { id: "Bread",      label: "Naan & Bread" },
+  { id: "Hakka",      label: "Chinese & Thai" },
+  { id: "Curry",      label: "Curry & Vegetables" },
+  { id: "Rice",    label: "Rice Specialties" },
+  { id: "Salad",      label: "Salad" },
+  { id: "Dessert",    label: "Dessert" },
+  { id: "Drinks",     label: "Drinks" },
+  { id: "catering",   label: "Catering" },
 ];
 
 const gvizUrl = getGvizUrl(SHEET_URL);
@@ -31,7 +27,7 @@ const gvizUrl = getGvizUrl(SHEET_URL);
   </div>
 
   <div class="menu-topbar">
-    <div class="menu-note">* Taxes extra &nbsp;·&nbsp; Some items may contain nuts &nbsp;·&nbsp; Prices subject to change</div>
+    <div class="menu-note">* Taxes extra</div>
   </div>
 
   <div class="menu-tabs-wrapper">
@@ -49,6 +45,21 @@ const gvizUrl = getGvizUrl(SHEET_URL);
       <div class="skeleton-block"></div>
     </div>
     <div id="menuContent"></div>
+
+    <div class="menu-section" id="catering">
+      <div class="menu-section-header">
+        <div class="menu-section-title">Catering</div>
+        <div class="menu-section-line"></div>
+      </div>
+
+      <div class="catering-box">
+        <p>We offer catering for parties, family gatherings, and corporate events. Contact us to discuss your custom catering needs.</p>
+        <div class="catering-actions">
+          <a href="/contact" class="btn-primary">Enquire About Catering</a>
+        </div>
+      </div>
+    </div>
+
     <div class="error-state" id="errorState" style="display:none">
       <p>Unable to load menu right now.</p>
       <p>Please call us at <a href="tel:14166377137">(416) 637-7137</a> or <a href="tel:14378692007">(437) 869-2007</a>.</p>
@@ -143,31 +154,8 @@ function renderBreakfastSection(section) {
     </div>`;
 }
 
-function renderCateringSection(section) {
-  const packages = section.items.filter(i => i.type === "catering_pkg");
-  const pkgBoxes = packages.map(pkg => {
-    const rows = pkg.desc.split("|").filter(Boolean).map(pair => {
-      const ci = pair.lastIndexOf(":");
-      const n = ci !== -1 ? pair.substring(0, ci).trim() : pair.trim();
-      const p = ci !== -1 ? pair.substring(ci + 1).trim() : "";
-      return `<div class="pkg-item"><span>${n}</span><span>${p}</span></div>`;
-    }).join("");
-    return `<div class="catering-pkg"><div class="pkg-name">${pkg.name}</div>${pkg.priceAlt ? `<div class="pkg-min">${pkg.priceAlt}</div>` : ""}${rows}</div>`;
-  }).join("");
-  return `
-    <div class="menu-section" id="${section.id}">
-      <div class="menu-section-header"><div class="menu-section-title">${section.label}</div><div class="menu-section-line"></div></div>
-      <div class="catering-box">
-        <p>${section.note || "We offer catering for parties, family gatherings, and corporate events."}</p>
-        <div class="catering-packages">${pkgBoxes}</div>
-        <div style="margin-top:2rem"><a href="/contact" class="btn-primary">Enquire About Catering</a></div>
-      </div>
-    </div>`;
-}
-
 function renderSection(section) {
   if (section.items.some(i => i.type === "package" || i.type === "addon")) return renderBreakfastSection(section);
-  if (section.items.some(i => i.type === "catering_pkg")) return renderCateringSection(section);
   return renderStandardSection(section);
 }
 
@@ -244,7 +232,7 @@ async function loadMenu() {
     const res = await fetch(gvizUrl);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const rows = parseGvizResponse(await res.text());
-    const sections = groupIntoSections(rows);
+    const sections = groupIntoSections(rows).filter(section => section.id !== "catering");
     if (!sections.length) throw new Error("No sections found.");
     content.innerHTML = sections.map(renderSection).join("");
     loading.style.display = "none";
@@ -336,18 +324,25 @@ document.addEventListener("DOMContentLoaded", loadMenu);
   .breakfast-box ul li::before { content: '— '; color: var(--green); }
   .addon-price { font-size: 0.9rem; color: var(--gold); font-family: 'Cormorant Garamond', serif; font-weight: 700; }
 
-  .catering-box { background: var(--dark-card2); border: 1px solid var(--border); padding: 2rem; margin-top: 1rem; text-align: center; }
-  .catering-box p { font-size: 0.8rem; color: var(--cream-dim); font-weight: 300; margin-bottom: 1.5rem; line-height: 1.8; }
-  .catering-packages { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-  .catering-pkg { background: rgba(255,255,255,0.04); padding: 1.5rem; border: 1px solid var(--border); }
-  .pkg-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; color: var(--gold); margin-bottom: 0.3rem; }
-  .pkg-min { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem; }
-  .pkg-item { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--cream-dim); margin-bottom: 0.3rem; }
-  .pkg-item span:last-child { color: var(--gold); font-weight: 600; font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; }
+  .catering-box {
+    background: var(--dark-card2);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    margin-top: 1rem;
+    text-align: center;
+  }
+  .catering-box p {
+    font-size: 0.95rem;
+    color: var(--cream-dim);
+    font-weight: 300;
+    line-height: 1.8;
+    margin: 0 auto;
+  }
+  .catering-actions { margin-top: 2rem; }
 
   @media (max-width: 768px) {
     .breakfast-grid { grid-template-columns: 1fr; }
-    .catering-packages { grid-template-columns: 1fr; }
+    .catering-box { padding: 1.5rem 1.25rem; }
     .menu-topbar { flex-direction: column; align-items: flex-start; }
   }
 </style>
