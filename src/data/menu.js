@@ -7,10 +7,10 @@ export function getGvizUrl(sheetUrl, sheetName = "Menu Data") {
 }
 
 export const featuredDishes = [
-  { category: "Biryani & Rice", name: "Chicken Tikka Biryani", desc: "Aromatic spiced rice cooked with tender, marinated chicken.", price: "$12.99" },
-  { category: "Curry", name: "Beef Angara", desc: "Tender beef cooked in a spicy, fiery gravy with a charcoal finish.", price: "$14.99" },
-  { category: "Biryani & Rice", name: "Beef Tehari", desc: "Aromatic rice cooked with tender beef and fragrant spices.", price: "$11.99" },
-  { category: "Hakka Chinese", name: "Chinese Fried Rice", desc: "Stir-fried rice with vegetables, egg and Chinese seasoning.", price: "$9.99", addOn: "(Add: Chicken +$3 | Shrimp +$4)" },
-  { category: "Hakka Chinese", name: "Chili Chicken Onion", desc: "Boneless chicken cooked and stir-fried with garlic, onion, and green chili.", price: "$14.99", addOn: "(Served with Naan/Rice)" },
-  { category: "Thai", name: "Thai Soup", desc: "Thick, savory soup simmered with aromatic vegetables, garlic and spices.", price: "$6.99 / $12.99" },
+  { category: "Biryani & Rice", name: "CHICKEN TIKKA BIRYANI", desc: "Aromatic spiced rice cooked with tender, marinated chicken.", price: "$12.99" },
+  { category: "Curry", name: "BEEF ANGARA", desc: "Tender beef cooked in a spicy, fiery gravy with a charcoal finish.", price: "$14.99" },
+  { category: "Biryani & Rice", name: "BEEF TEHARI", desc: "Aromatic rice cooked with tender beef and fragrant spices.", price: "$11.99" },
+  { category: "Hakka Chinese", name: "CHINESE FRIED RICE", desc: "Stir-fried rice with vegetables, egg and Chinese seasoning.", price: "$9.99", addOn: "(Add: Chicken +$3 | Shrimp +$4)" },
+  { category: "Hakka Chinese", name: "CHILI CHICKEN ONION", desc: "Boneless chicken cooked and stir-fried with garlic, onion, and green chili.", price: "$14.99", addOn: "(Served with Naan/Rice)" },
+  { category: "Thai", name: "THAI SOUP (SINGLE/DOUBLE)", desc: "Thick, savory soup simmered with aromatic vegetables, garlic and spices.", price: "$6.99 / $12.99" },
 ];
